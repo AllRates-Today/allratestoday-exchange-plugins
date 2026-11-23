@@ -24,7 +24,7 @@ export const plugins = {
   allratestoday: makeAllRatesTodayPlugin,
   // Daily reference:
   referenceRate: makeReferenceRatePlugin,
-  // Official tables (130+ sources):
+  // Official tables (180+ sources):
   ...centralBanks,
 };
 
