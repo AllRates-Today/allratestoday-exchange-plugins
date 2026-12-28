@@ -12,7 +12,7 @@ interface TableResponse {
  * Official exchange-rate tables published by a central bank or tax authority,
  * served by AllRatesToday. The latest table is keyless
  * (`/api/open/central-bank/{bank}`); dated tables
- * (`/api/v1/central-bank/{bank}/{date}`) need a paid key. Pairs the
+ * (`/api/v1/central-bank/{bank}/{date}`) need a Medium-plan key or higher. Pairs the
  * institution does not publish directly are inverted or crossed through its
  * home currency, and the answer says so in `method`.
  *

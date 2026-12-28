@@ -101,7 +101,7 @@ The package uses the global `fetch`. Pass your own with `{ fetch }` where the ru
 |---|---|---|---|
 | `allratestoday` | Live mid-market rates, `GET /api/v1/rates` | required | latest only |
 | `referenceRate` | AllRatesToday daily reference rate, fixed 16:00 London, USD base | keyless (latest), key for dated | `/api/v1/reference-rate/{date}` |
-| `ecb`, `boe`, `fed`, `rbi`, `hmrc`, … (125) | Official tables as published by each institution | keyless (latest), paid key for dated | `/api/v1/central-bank/{bank}/{date}` |
+| `ecb`, `boe`, `fed`, `rbi`, `hmrc`, … (125) | Official tables as published by each institution | keyless (latest), Medium-plan key or higher for dated | `/api/v1/central-bank/{bank}/{date}` |
 | `composite` | Cross-bank USD table built from the official sources | keyless | latest only |
 
 `CENTRAL_BANK_CODES` lists every source code the package knows; the live list is
