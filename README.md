@@ -16,7 +16,7 @@ Please see [src/index.ts](./src/index.ts) for the list of plugins in this repo.
 ## 🚀 Features
 
 - **One interface, many sources** — `fetchRates(hints)` on every plugin; unanswered pairs are left out, never thrown.
-- **Keyless by default** — the reference rate and every central-bank table work without an API key.
+- **Keyless by default** — the reference rate and many central-bank tables (such as the ECB) work without an API key. Tax and customs sources and some central banks (such as the RBI) need a free one.
 - **Live rates with a key** — `allratestoday` adds real-time mid-market rates (free tier, no card).
 - **Pairs the institution never published** — inverted or crossed through its home currency, and the answer says which (`method: 'published' | 'inverse' | 'cross'`).
 - **Ordered fallback** — `makeRateEngine([...])` asks plugins in order and stops at the first answer per pair.
@@ -101,7 +101,7 @@ The package uses the global `fetch`. Pass your own with `{ fetch }` where the ru
 |---|---|---|---|
 | `allratestoday` | Live mid-market rates, `GET /api/v1/rates` | required | latest only |
 | `referenceRate` | AllRatesToday daily reference rate, fixed 16:00 London, USD base | keyless (latest), key for dated | `/api/v1/reference-rate/{date}` |
-| `ecb`, `boe`, `fed`, `rbi`, `hmrc`, … (125) | Official tables as published by each institution | keyless (latest), Medium-plan key or higher for dated | `/api/v1/central-bank/{bank}/{date}` |
+| `ecb`, `boe`, `fed`, `rbi`, `hmrc`, … (125) | Official tables as published by each institution | free key for tax, customs and some central banks; Medium-plan key or higher for dated | `/api/v1/central-bank/{bank}/{date}` |
 | `composite` | Cross-bank USD table built from the official sources | keyless | latest only |
 
 `CENTRAL_BANK_CODES` lists every source code the package knows; the live list is

@@ -10,8 +10,8 @@ interface TableResponse {
 
 /**
  * Official exchange-rate tables published by a central bank or tax authority,
- * served by AllRatesToday. The latest table is keyless
- * (`/api/open/central-bank/{bank}`); dated tables
+ * served by AllRatesToday. The latest table comes from
+ * `/api/open/central-bank/{bank}`: sources in KEY_ONLY need a free key there. Dated tables
  * (`/api/v1/central-bank/{bank}/{date}`) need a Medium-plan key or higher. Pairs the
  * institution does not publish directly are inverted or crossed through its
  * home currency, and the answer says so in `method`.
@@ -21,6 +21,13 @@ interface TableResponse {
  */
 /** Tax authorities live under a different page base on allratestoday.com. */
 const TAX_AUTHORITIES = new Set(['hmrc', 'bazg', 'ustreasury']);
+
+/** Sources that answer 401 without a (free) API key. */
+const KEY_ONLY = new Set([
+  'hmrc', 'bazg', 'ustreasury', 'cbb', 'bnb', 'bcrp', 'rbnz', 'bok', 'bcrd', 'boa', 'banguat', 'cbuae', 'cbj', 'sbv',
+  'bol', 'bogy', 'qcb', 'beac', 'bou', 'bcn', 'bch', 'cbbd', 'cbl', 'brh', 'rma', 'cbbz', 'bcm', 'rbz', 'bon', 'cbt',
+  'bsl', 'bcstp', 'sbp', 'cbvs', 'rbi',
+]);
 
 export const makeCentralBankPlugin = (bank: string, options: PluginOptions = {}): RatePlugin => {
   const code = bank.toLowerCase();
@@ -32,7 +39,7 @@ export const makeCentralBankPlugin = (bank: string, options: PluginOptions = {})
     rateInfo: {
       pluginId: code,
       displayName: `Official rates: ${code.toUpperCase()}`,
-      keyless: true,
+      keyless: !KEY_ONLY.has(code),
       homepage: `https://allratestoday.com/${pageBase}/${code}/`,
     },
     async fetchRates(hints) {
