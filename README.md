@@ -183,3 +183,5 @@ export const myBank: RatePlugin = {
 
 MIT. Official tables are republished from each institution with attribution; see each source page on
 allratestoday.com for the publisher's own terms.
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
